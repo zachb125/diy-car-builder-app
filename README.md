@@ -40,3 +40,69 @@ Information for specific vehicles is scattered across forums and vendor pages. T
 
 ## License
 MIT (placeholder)
+
+# DIY Car Builder App
+
+DIY Car Builder is an Android app that helps car enthusiasts plan and track their builds. 
+The app focuses on organizing build profiles (track, daily, drift, or show cars), budgets, 
+and high-level goals so users can quickly see where each project stands.
+
+---
+
+## Week 6 Status
+
+By Week 6, the app includes:
+
+- **Home screen**
+  - Buttons to view existing builds and add a new build.
+- **Build list screen**
+  - Displays a list of builds using an `ArrayAdapter` and `ListView`.
+  - Each item shows the build name, platform, and budget.
+- **Add build screen**
+  - Form fields for:
+    - Build name
+    - Platform (car + year)
+    - Budget (USD)
+    - Goal / usage (track, daily, show, etc.)
+  - Input validation and simple feedback using Toast messages.
+- **In-memory data layer**
+  - A `BuildRepository` singleton stores builds in memory.
+  - Seed data is included for testing (e.g., a track BRZ and a daily GR Corolla).
+
+This matches the original concept of a DIY Car Builder app while applying course concepts 
+for UI design, layout organization, navigation between activities, and basic data modeling.
+
+---
+
+## Technical Stack
+
+- **Platform:** Android
+- **Language:** Kotlin
+- **UI:** XML layouts, `AppCompatActivity`, `ListView`, `ArrayAdapter`
+- **Architecture (simple for now):**
+  - `model/Build` – data class for a car build
+  - `data/BuildRepository` – in-memory data store
+  - `ui/MainActivity`, `BuildListActivity`, `AddBuildActivity` – UI layer
+
+---
+
+## How to Run
+
+1. Open the project in **Android Studio**.
+2. Sync Gradle and build the project.
+3. Run on an emulator or a physical Android device.
+4. From the home screen:
+   - Tap **“View Builds”** to see the sample builds.
+   - Tap **“Add New Build”** to create your own build.
+
+---
+
+## Planned Work for Week 8
+
+Planned enhancements for the final submission:
+
+- Persist builds using a local database (e.g., Room) or shared preferences.
+- Add a detailed build view with a breakdown of parts and mods.
+- Improve layout, spacing, and visual hierarchy to better follow Android UI guidelines.
+- Optional: Integrate simple analytics (e.g., total budget across all builds) and export/sharing options.
+
